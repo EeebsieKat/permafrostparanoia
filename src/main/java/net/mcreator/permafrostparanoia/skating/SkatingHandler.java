@@ -55,7 +55,7 @@ public final class SkatingHandler {
         BlockState ground = player.level().getBlockState(player.blockPosition().below());
         boolean skating = SkateTuning.isSkateable(ground) && player.onGround();
 
-        double hSpeedMps = horizontalSpeedMps(player);
+        double hSpeedMps = horizontalSpeedMps(player, data);
 
         if (skating) {
             applySpeedModifier(player, SkateTuning.multiplierFor(ground));
@@ -134,9 +134,19 @@ public final class SkatingHandler {
         if (attr != null) attr.removeModifier(SKATE_SPEED_ID);
     }
 
-    private static double horizontalSpeedMps(Player player) {
-        Vec3 dv = player.getDeltaMovement();
-        return Math.sqrt(dv.x * dv.x + dv.z * dv.z) * 20.0;
+    /** Speed from actual position change per tick - ServerPlayer.getDeltaMovement()
+     *  is always ~zero because player movement arrives as packets, not physics. */
+    private static double horizontalSpeedMps(Player player, SkateData data) {
+        Vec3 pos = player.position();
+        if (!data.posInitialized) {
+            data.lastPos = pos;
+            data.posInitialized = true;
+            return 0.0;
+        }
+        double dx = pos.x - data.lastPos.x;
+        double dz = pos.z - data.lastPos.z;
+        data.lastPos = pos;
+        return Math.sqrt(dx * dx + dz * dz) * 20.0;
     }
 
     private static void spawnDustWake(ServerLevel level, Player player) {

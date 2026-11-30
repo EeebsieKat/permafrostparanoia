@@ -16,6 +16,9 @@ public final class SkateData {
     public Vec3 driftVec = Vec3.ZERO;
     public Vec3 lookAtDrift = Vec3.ZERO;
 
+    public Vec3 lastPos = Vec3.ZERO;
+    public boolean posInitialized = false;
+
     public int dustTick = 0;
 
     public void clearWindow() {
