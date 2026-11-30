@@ -102,8 +102,10 @@ public final class SkatingHandler {
         Vec3 look = player.getLookAngle();
         data.lookAtDrift = look;
 
-        Vec3 perp = new Vec3(-look.z, 0.0, look.x).normalize();
-        data.driftVec = turnSum < 0 ? perp : perp.scale(-1.0);
+        float yaw = player.getYRot();
+        double yawRad = Math.toRadians(yaw);
+        Vec3 rightOfFacing = new Vec3(-Math.cos(yawRad), 0.0, -Math.sin(yawRad));
+        data.driftVec = turnSum > 0 ? rightOfFacing.scale(-1.0) : rightOfFacing;
 
         ServerLevel level = (ServerLevel) player.level();
 
