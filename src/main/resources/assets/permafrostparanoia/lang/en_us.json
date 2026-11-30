@@ -1,0 +1,13 @@
+{
+  "itemGroup.permafrostparanoia": "Example Mod Tab",
+  "block.permafrostparanoia.example_block": "Example Block",
+  "item.permafrostparanoia.example_item": "Example Item",
+
+  "permafrostparanoia.configuration.title": "Permafrost Paranoia Configs",
+  "permafrostparanoia.configuration.section.permafrostparanoia.common.toml": "Permafrost Paranoia Configs",
+  "permafrostparanoia.configuration.section.permafrostparanoia.common.toml.title": "Permafrost Paranoia Configs",
+  "permafrostparanoia.configuration.items": "Item List",
+  "permafrostparanoia.configuration.logDirtBlock": "Log Dirt Block",
+  "permafrostparanoia.configuration.magicNumberIntroduction": "Magic Number Text",
+  "permafrostparanoia.configuration.magicNumber": "Magic Number"
+}
