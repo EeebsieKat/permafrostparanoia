@@ -70,9 +70,6 @@ public final class SkatingHandler {
         }
 
         if (data.driftTicksLeft > 0) {
-            player.setDeltaMovement(player.getDeltaMovement().add(
-                    data.driftVec.scale(SkateTuning.DRIFT_IMPULSE_BPT)));
-            player.hurtMarked = true;
             spawnDriftSlideDust((ServerLevel) player.level(), player, data.driftVec);
             data.driftTicksLeft--;
         }
@@ -106,6 +103,10 @@ public final class SkatingHandler {
         double yawRad = Math.toRadians(yaw);
         Vec3 rightOfFacing = new Vec3(-Math.cos(yawRad), 0.0, -Math.sin(yawRad));
         data.driftVec = turnSum > 0 ? rightOfFacing.scale(-1.0) : rightOfFacing;
+
+        player.setDeltaMovement(player.getDeltaMovement().add(
+                data.driftVec.scale(SkateTuning.DRIFT_IMPULSE_BPT)));
+        player.hurtMarked = true;
 
         ServerLevel level = (ServerLevel) player.level();
 
